@@ -1,51 +1,30 @@
 // Билет № 3. Задача
-// Напишите код, с помощью которого можно разделить строку на части.
-// Код должен работать для строк любого размера и любого содержания.
-// Размер частей вы устанавливаете самостоятельно.
+// Напишите код, с помощью которого можно перевернуть массив.
+// Данное задание решите в простом блокноте или в Google-док.
 
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
 
 public class Example {
     public static void main(String[] args) {
-
-        String number = "";
-        Example example = new Example();
-        System.out.println(example.stringSeparator(number, 9));
+        int[] arr = {1, 2, 3, 4, 5};
+        System.out.println("Исходный массив: " + Arrays.toString(arr));
+        reverseInPlace(arr);
+        System.out.println("Массив после работы метода reverseInPlace: " + Arrays.toString(arr));
 
     }
-
-    public List<String> stringSeparator(String string, int partString) {
-        if (string == null) {
-            throw new IllegalArgumentException("Строка не должна быть null");
+    public static void reverseInPlace(int[] arr) {
+        if (arr == null || arr.length <= 1) {
+            return;
         }
-        if (partString <= 0) {
-            throw new IllegalArgumentException("Размер части должен быть положительный");
+        int left = 0;
+        int right = arr.length - 1;
+        while (left < right) {
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+            left++;
+            right--;
         }
-        ArrayList<String> result = new ArrayList<>();
-        int start = 0;
-        while (start < string.length()) {
-            int end = start + partString;
-            if (end > string.length()) {
-                end = string.length();
-            }
-            String output = string.substring(start, end);
-            result.add(output);
-            start += partString;
-        }
-        return result;
     }
-
-
 }
-
-
-
-
-
-
-
-
-
-
